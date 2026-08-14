@@ -2,7 +2,7 @@
 
 A full-stack web application that connects farmers with local machinery owners to streamline agricultural equipment rentals.
 
-🔗 **Live Demo:** [View Live Demo](https://farmrentals.onrender.com/)
+🔗 **Live Demo:** [View Live Demo]([https://farmrental.onrender.com/](https://farmrental.onrender.com))
 
 ---
 
@@ -34,7 +34,7 @@ A full-stack web application that connects farmers with local machinery owners t
 
 ### Clone the repository
 ```bash
-git clone https://github.com/VrundaBramhe/FarmRentals.git
+git clone https://github.com/VrundaBramhe/FarmRental.git
 cd FarmRentals
 ```
 
