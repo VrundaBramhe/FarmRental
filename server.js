@@ -80,41 +80,32 @@ const upload = multer({
 //             }
 //         );
 
+
 //         stream.end(fileBuffer);
 //     });
 // }
-function uploadImageToCloudinary(fileBuffer) {
-    return new Promise((resolve, reject) => {
-        const stream = cloudinary.uploader.upload_stream(
-            {
-                folder: "farm_rentals",
-                resource_type: "image",
-                type: "upload",
-            },
-            (error, result) => {
-                if (error) {
-                    console.error("========== CLOUDINARY UPLOAD ERROR ==========");
-                    console.error("Message:", error.message);
-                    console.error("Name:", error.name);
-                    console.error("HTTP Code:", error.http_code);
-                    console.error("Full Error:", error);
-                    console.error("==============================================");
+async function uploadImageToCloudinary(file) {
+    if (!file || !file.buffer) {
+        throw new Error("No image file received.");
+    }
 
-                    reject(error);
-                    return;
-                }
+    console.log("Starting Cloudinary upload...");
+    console.log("File type:", file.mimetype);
+    console.log("File size:", file.size);
 
-                console.log("========== CLOUDINARY SUCCESS ==========");
-                console.log("URL:", result.secure_url);
-                console.log("Public ID:", result.public_id);
-                console.log("========================================");
+    const dataUri =
+        `data:${file.mimetype};base64,${file.buffer.toString("base64")}`;
 
-                resolve(result);
-            }
-        );
-
-        stream.end(fileBuffer);
+    const result = await cloudinary.uploader.upload(dataUri, {
+        folder: "farm_rentals",
+        resource_type: "image",
     });
+
+    console.log("Cloudinary upload successful!");
+    console.log("Public ID:", result.public_id);
+    console.log("URL:", result.secure_url);
+
+    return result;
 }
 // ==========================================
 // DELETE CLOUDINARY IMAGE HELPER
