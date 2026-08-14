@@ -580,6 +580,34 @@ app.put('/api/rentals/:rentalId/status', authenticateToken, async (req, res) => 
     }
 });
 
+
+
+
+
+app.get("/test-cloudinary", async (req, res) => {
+  try {
+    const result = await cloudinary.api.ping();
+    res.json({ success: true, result });
+  } catch (error) {
+    console.error("Cloudinary test error:", error);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+      http_code: error.http_code
+    });
+  }
+});
+
+
+
+
+
+
+
+
+
+
+
 // ==========================================
 // Centralized Error Handler
 // ==========================================
