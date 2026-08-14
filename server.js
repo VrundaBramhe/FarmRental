@@ -64,26 +64,58 @@ const upload = multer({
 // CLOUDINARY UPLOAD HELPER
 // ==========================================
 
+// function uploadImageToCloudinary(fileBuffer) {
+//     return new Promise((resolve, reject) => {
+//         const stream = cloudinary.uploader.upload_stream(
+//             {
+//                 folder: "farm_rentals",
+//                 resource_type: "image",
+//             },
+//             (error, result) => {
+//                 if (error) {
+//                     reject(error);
+//                 } else {
+//                     resolve(result);
+//                 }
+//             }
+//         );
+
+//         stream.end(fileBuffer);
+//     });
+// }
 function uploadImageToCloudinary(fileBuffer) {
     return new Promise((resolve, reject) => {
         const stream = cloudinary.uploader.upload_stream(
             {
                 folder: "farm_rentals",
                 resource_type: "image",
+                type: "upload",
             },
             (error, result) => {
                 if (error) {
+                    console.error("========== CLOUDINARY UPLOAD ERROR ==========");
+                    console.error("Message:", error.message);
+                    console.error("Name:", error.name);
+                    console.error("HTTP Code:", error.http_code);
+                    console.error("Full Error:", error);
+                    console.error("==============================================");
+
                     reject(error);
-                } else {
-                    resolve(result);
+                    return;
                 }
+
+                console.log("========== CLOUDINARY SUCCESS ==========");
+                console.log("URL:", result.secure_url);
+                console.log("Public ID:", result.public_id);
+                console.log("========================================");
+
+                resolve(result);
             }
         );
 
         stream.end(fileBuffer);
     });
 }
-
 // ==========================================
 // DELETE CLOUDINARY IMAGE HELPER
 // ==========================================
