@@ -2,7 +2,7 @@
 
 A full-stack web application that connects farmers with local machinery owners to streamline agricultural equipment rentals.
 
-🔗 **Live Demo:** [View Live Demo]([https://farmrental.onrender.com/])
+🔗 **Live Demo:** [View Live Demo](https://farmrental.onrender.com/)
 
 ---
 
